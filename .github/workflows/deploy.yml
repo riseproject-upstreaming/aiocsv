@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - v*
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -12,7 +13,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-26-intel, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, ubuntu-24.04-riscv, windows-latest, windows-11-arm]
 
     steps:
       - uses: actions/checkout@v5
@@ -30,6 +31,7 @@ jobs:
 
   upload_pypi:
     needs: [build_wheels]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v5
